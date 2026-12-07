@@ -1,0 +1,24 @@
+# Larksfall
+
+> Larksfall is a free cozy pixel-art witch life RPG that runs in the web browser on computers, tablets and phones. No download, account, ads or purchases.
+
+The player is a young witch who arrives in the town of Larksfall to look after her granny's old manor. The town's magic is fading, and the main story follows Granny's clues to restore the Moon.
+
+## Gameplay
+- Farming: grow Moonbloom and rare greenhouse plants, and bless them with charms.
+- Potions: brew healing, glow and moon potions, and sell them at Luna's apothecary.
+- Friends: Luna (apothecary), Vlad (vampire, lives in a crypt), Fenrir (werewolf, Fenrir's Lodge), Rosie (baker), Marco (chef), Ignis (dragon trainer), Granny Hexwood.
+- Dragons: hatch an egg at the Dragon Roost nest, train Flight, Fire and Bond with Ignis, ride the dragon (R) once it is a Young Dragon (Flight 40, Bond 30), and fly to the Sky Islands. Two grown dragons can be bred.
+- Creatures: befriend wild creatures, breed them in Granny's barn, and discover traits and mutations.
+- Places: Larksfall Town, Blossom Park, Saltwick Seaside, the Whisperwood, Mistmarsh, Glimmer Caverns, Vlad's Crypt, Fenrir's Lodge, the Dragon Roost and the Sky Islands.
+- Story: 14 main quests. The last five form the Fading Moon storyline: The Fading Moon, Sleeper's Shard, The Pack's Charm, The Skyward Shard and Keeper of Larksfall.
+
+## Controls
+Move with WASD or arrow keys. E: talk/use. C: cast a charm. Q: quests. I: inventory. K: skills. R: ride dragon. M: menu. O: save code. Phones and tablets get on-screen touch controls.
+
+## Saving
+The game saves automatically in the browser every few seconds. Menu > Save Code gives a text code to back up the game or move it to another device. Starting a new game keeps a backup of the old save.
+
+## Links
+- [Play Larksfall](https://larksfall.vercel.app/)
+- [Larksfall Wiki](https://larksfall-wiki.vercel.app/): guides, quests, characters and maps
