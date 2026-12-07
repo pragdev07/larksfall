@@ -22,3 +22,4 @@ The game saves automatically in the browser every few seconds. Menu > Save Code 
 ## Links
 - [Play Larksfall](https://larksfall.vercel.app/)
 - [Larksfall Wiki](https://larksfall-wiki.vercel.app/): guides, quests, characters and maps
+- [Feedback form](https://tally.so/r/0VxJ9Q): report bugs, share ideas or contact the developer.
