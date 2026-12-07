@@ -2,23 +2,16 @@
 
 A free cozy pixel-art witch life game that runs in the browser.
 
-## Before you upload: set your two web addresses
+## Web addresses
 
-These files use two placeholder addresses. Replace them everywhere (in VS Code: Edit > Replace in Files):
-
-| Placeholder | Replace with |
-|---|---|
-| `https://larksfall.vercel.app` | The game's real address on Vercel |
-| `https://larksfall-wiki.vercel.app` | Your wiki's real address |
-
-They appear in `index.html`, `robots.txt`, `sitemap.xml` and `llms.txt`.
+Already set: the game is `https://larksfall.vercel.app/` and the wiki is `https://larksfall-wiki.vercel.app/`. If either address ever changes, replace it in `index.html`, `robots.txt`, `sitemap.xml` and `llms.txt` (VS Code: Ctrl+Shift+H).
 
 ## Upload to GitHub, then Vercel
 
 1. Create a new GitHub repository (for example `larksfall`) and upload every file in this folder to the top level of the repository.
 2. In Vercel, choose **Add New > Project**, pick the repository and press **Deploy**. No build settings are needed. Leave Framework Preset as "Other".
-3. Optional: in Vercel, **Settings > Domains** lets you add your own domain. If you do, use that domain in step 1 of "Before you upload" instead.
-4. After it is live, add the site to Google Search Console and Bing Webmaster Tools, and submit `https://YOUR-ADDRESS/sitemap.xml`.
+3. Optional: in Vercel, **Settings > Domains** lets you add your own domain. If you do, replace the game address in the files listed above.
+4. After it is live, add the site to Google Search Console and Bing Webmaster Tools, and submit `https://larksfall.vercel.app/sitemap.xml`.
 
 ## What is in this folder
 
@@ -34,7 +27,7 @@ They appear in `index.html`, `robots.txt`, `sitemap.xml` and `llms.txt`.
 
 ## Handy links
 
-- `https://YOUR-ADDRESS/?play` skips the title screen and opens the game straight away. Use this for "Play now" buttons on the wiki.
+- `https://larksfall.vercel.app/?play` skips the title screen and opens the game straight away. Use this for "Play now" buttons on the wiki.
 
 ## Saves
 

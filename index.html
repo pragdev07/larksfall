@@ -69,6 +69,10 @@ p{margin:10px 6px 6px;font-size:13px;color:#b89a5e;opacity:.85;text-align:center
 #hxfoot{text-align:center;color:#9a86b8;padding:6px 0 10px}
 .hxb[hidden]{display:none!important}
 
+#hxback{position:fixed;left:calc(8px + env(safe-area-inset-left,0px));top:calc(6px + env(safe-area-inset-top,0px));z-index:30;padding:4px 12px;min-height:32px;border:2px solid #e8c27a;border-radius:10px;background:rgba(42,26,58,.92);color:#ffe08a;font:inherit;font-family:'IM Fell English',Georgia,serif;font-size:clamp(12px,2.6vmin,17px);cursor:pointer}#hxback:hover{background:#43203c;color:#fff}#hxback[hidden]{display:none}
+
+#hxload{width:min(560px,100%);margin-top:16px;text-align:left;background:rgba(30,18,46,.92);border:2px solid #4a3562;border-radius:10px;padding:12px 14px}#hxload[hidden]{display:none}#hxload label{display:block;margin-bottom:6px;color:#d8c4f0;font-size:15px}#hxta{width:100%;box-sizing:border-box;height:96px;background:#150f24;color:#9dffb0;border:1px solid #4a3562;border-radius:6px;font:12px monospace;padding:6px;resize:vertical}#hxload div{display:flex;gap:10px;justify-content:center;margin-top:10px}#hxload .hxb{min-width:120px;min-height:44px}
+
 </style></head><body>
 <div id="hx" role="dialog" aria-label="Larksfall title screen">
 <div id="hxin">
@@ -80,8 +84,14 @@ p{margin:10px 6px 6px;font-size:13px;color:#b89a5e;opacity:.85;text-align:center
   <button id="hxcont" class="hxb hxmain" hidden>Continue<span id="hxsave"></span></button>
   <button id="hxnew" class="hxb">New Game</button>
   <a id="hxwiki" class="hxb" href="https://larksfall-wiki.vercel.app/" target="_blank" rel="noopener">Wiki ↗</a>
+  <button id="hxcode" class="hxb hxlite">Load save code</button>
   <a class="hxb hxlite" href="#hxhow">How to play</a>
  </nav>
+ <div id="hxload" hidden>
+  <label for="hxta">Paste your save code (from Menu &gt; Save Code in your other game):</label>
+  <textarea id="hxta" spellcheck="false" autocomplete="off" placeholder="Paste your save code here"></textarea>
+  <div><button id="hxldgo" class="hxb hxmain">Load</button><button id="hxldx" class="hxb hxlite">Cancel</button></div>
+ </div>
  <p id="hxmsg" aria-live="polite"></p>
  <p id="hxscroll">Scroll for more about the game ↓</p>
 </header>
@@ -129,6 +139,7 @@ p{margin:10px 6px 6px;font-size:13px;color:#b89a5e;opacity:.85;text-align:center
 </main>
 <footer id="hxfoot"><a href="https://larksfall-wiki.vercel.app/" target="_blank" rel="noopener">Wiki</a> · <a href="#hxtop">Back to top</a></footer>
 </div></div>
+<button id="hxback" hidden>&larr; Title screen</button>
 <noscript><p style="position:fixed;inset:auto 0 0 0;background:#2a1a3a;color:#fff;padding:12px;text-align:center">Larksfall needs JavaScript turned on to play.</p></noscript>
 
 <canvas id="c" width="1280" height="720"></canvas>
@@ -3580,7 +3591,7 @@ function saveBox(){if(document.getElementById('svbox'))return;const d=saveGame(1
  const cl=()=>{w.remove();for(const k in K)K[k]=0};w.querySelector('#svcl').onclick=cl;
  w.querySelector('#svcp').onclick=()=>{ta.select();let ok=0;try{ok=document.execCommand('copy')}catch(e){}ms.textContent=ok?'Copied!':'Select the text and press Ctrl+C.'};
  w.querySelector('#svld').onclick=()=>{if(loadSave(ta.value.trim())){saveGame(1);cl();toast('Save loaded.')}else ms.textContent='That code is not valid.'};
- {const bk=lstore(()=>JSON.parse(localStorage.getItem(BKK)||'null')),b=w.querySelector('#svbk');if(bk&&bk.d){b.hidden=false;b.title='Saved '+new Date(bk.t).toLocaleString();b.onclick=()=>{if(!confirmBk){confirmBk=1;ms.textContent='Your backup is from '+new Date(bk.t).toLocaleString()+(bk.why=='error'?' (set aside after an error)':' (before a new game)')+'. This replaces your current game. Press Restore backup again to confirm.';return}if(loadSave(bk.d)){saveGame(1);cl();toast('Backup restored.')}else ms.textContent='The backup could not be loaded.'}}}let confirmBk=0;
+ {const bk=lstore(()=>JSON.parse(localStorage.getItem(BKK)||'null')),b=w.querySelector('#svbk');if(bk&&bk.d){b.hidden=false;b.title='Saved '+new Date(bk.t).toLocaleString();b.onclick=()=>{if(!confirmBk){confirmBk=1;ms.textContent='Your backup is from '+new Date(bk.t).toLocaleString()+(bk.why=='error'?' (set aside after an error)':bk.why=='code'?' (before loading a save code)':' (before a new game)')+'. This replaces your current game. Press Restore backup again to confirm.';return}if(loadSave(bk.d)){saveGame(1);cl();toast('Backup restored.')}else ms.textContent='The backup could not be loaded.'}}}let confirmBk=0;
  w.addEventListener('keydown',e=>{if(e.key=='Escape')cl()})}
 let svLoaded=0;(function(){const d=lstore(()=>localStorage.getItem(SVK));if(d&&loadSave(d)&&(svLoaded=1))setTimeout(()=>toast('Welcome back! Day '+S.day+'. (O: save code, N: new game)'),400);if(lstore(()=>sessionStorage.getItem('hxb'))){const iv=setInterval(()=>{if(menu||D)return;clearInterval(iv);lstore(()=>sessionStorage.removeItem('hxb'));banner('Your old save hit an error','It is kept safe: Menu > Save Code > Restore backup')},1000)}})();
 setInterval(()=>{if(!D)saveGame(1);if(ngT>0)ngT--},4000);
@@ -3595,11 +3606,22 @@ let errN=0,errM='';(function loop(n){if(window.HXP){last=n;try{draw()}catch(e){}
 (function(){var hx=document.getElementById('hx'),nb=document.getElementById('hxnew'),cb=document.getElementById('hxcont'),msg=document.getElementById('hxmsg'),arm=0,hasSave=false;
  function info(){try{var d=localStorage.getItem(SVK);if(!d)return null;var o=JSON.parse(d),v=JSON.parse(o.S);if(!v.pc)return null;return{day:v.day||1,name:v.pc&&v.pc.name||'Witch'}}catch(e){return null}}
  function refresh(){var i=info();hasSave=!!i;cb.hidden=!i;if(i){document.getElementById('hxsave').textContent=i.name+' · Day '+i.day;nb.classList.remove('hxmain')}else nb.classList.add('hxmain');arm=0;msg.textContent=''}
- function block(e){if(!hx.hidden)e.stopImmediatePropagation()}
+ var bk=document.getElementById('hxback');function fresh(){try{return hx.hidden&&menu==16&&!S.pc}catch(e){return false}}
+ function block(e){if(!hx.hidden){e.stopImmediatePropagation();return}if(e.type=='keydown'&&e.key=='Escape'&&fresh()){e.stopImmediatePropagation();e.preventDefault();window.hxShow()}}
+ setInterval(function(){bk.hidden=!fresh()},200);bk.onclick=function(){window.hxShow()};
  ['keydown','keyup'].forEach(function(t){window.addEventListener(t,block,true)});
  function hide(){hx.hidden=true;window.HXP=0;try{for(var k in K)K[k]=0}catch(e){}var c=document.getElementById('c');if(c){c.setAttribute('tabindex','-1');c.focus({preventScroll:true})}}
  window.hxShow=function(){try{saveGame(1)}catch(e){}refresh();hx.hidden=false;hx.scrollTop=0;window.HXP=1;(cb.hidden?nb:cb).focus({preventScroll:true})};
  cb.onclick=hide;
+ var ld=document.getElementById('hxload'),ta=document.getElementById('hxta');
+ document.getElementById('hxcode').onclick=function(){ld.hidden=!ld.hidden;msg.textContent='';if(!ld.hidden)ta.focus()};
+ document.getElementById('hxldx').onclick=function(){ld.hidden=true;ta.value='';msg.textContent=''};
+ document.getElementById('hxldgo').onclick=function(){var v=ta.value.trim();if(!v){msg.textContent='Paste your save code first.';return}
+  var ok=false;try{var o=JSON.parse(v);ok=!!(o&&o.v==1&&o.S)}catch(e){}
+  if(!ok){msg.textContent='That code is not valid. Copy the whole code, from the first { to the last }.';return}
+  try{if(hasSave)svBack('code')}catch(e){}
+  if(!loadSave(v)){msg.textContent='That code could not be loaded.';return}
+  try{noSv=0;saveGame(1);menu=0;D=null}catch(e){}ld.hidden=true;ta.value='';refresh();hide();try{toast('Save code loaded. Welcome back! Day '+S.day+'.')}catch(e){}};
  nb.onclick=function(){if(!hasSave){hide();return}if(!arm){arm=1;msg.textContent='Press New Game again to start over. Your current save is kept as a backup (Menu > Save Code > Restore backup).';return}
   try{svBack('new')}catch(e){}noSv=1;try{localStorage.removeItem(SVK);sessionStorage.setItem('hxplay','1')}catch(e){}location.reload()};
  var skip=false;try{skip=sessionStorage.getItem('hxplay')=='1';sessionStorage.removeItem('hxplay')}catch(e){}
